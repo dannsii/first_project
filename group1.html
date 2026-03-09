@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: #ffffff;
+            background-image: url(BG1.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-y: scroll;
+            overflow-x: hidden;
+        }
+        
+        .categories {
+            display: flex;
+            margin-top: 10%;
+            gap: 30px;
+            margin-left: 1%;
+            margin-right: 1%;
+        }
+
+        .category {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, height 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            height: 450px; 
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        .sports-car {
+            background-image: url(sportscar.jpg);
+        }
+
+        .casual-car {
+            background-image: url(casual.jpg);
+        }
+
+        .family-car {
+            background-image: url(familycars.jfif);
+        }
+
+        
+        .category:hover {
+            height: 500px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .category h2, .category p, .category button {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .category:hover h2,
+        .category:hover p,
+        .category:hover button {
+            opacity: 1;
+        }
+
+        .category button {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            background-color: #ff7f50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .category button:hover {
+            background-color: #ff4500;
+        }
+
+        
+
+        @media (max-width: 800px) {
+            .car-item {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .car-item {
+                width: 100%;
+                
+            }
+        }
+        .overlay{
+            height: 100%;
+            float: left;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: transparent;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+        .overlay.open{
+            width: 20%;
+        }
+        .overlay-content{
+            position: relative;
+            top: 25%;
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .overlay a{
+            padding: 8px;
+            text-decoration: none;
+            font-size: 36px;
+            color: black;
+            display: block;
+            transition: 0.3s;
+        }
+        .overlay a:hover, .overlay a:focus {
+        color: white;
+        background: rgb(109, 109, 109);
+        }
+        .overlay .closebtn {
+        position: absolute;
+        top: 20px;
+        right: 45px;
+        font-size: 60px;
+        }
+        @media screen and (max-height: 450px) {
+        .overlay a {font-size: 20px}
+        .overlay .closebtn {
+        font-size: 40px;
+        top: 15px;
+        right: 35px;
+        }
+        }
+        span{
+            float: left;
+            margin-left: 28px;
+            margin-top: 2px;
+            color: white;
+        }
+        .navbar {
+            margin-left: 10%;
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            background: transparent;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .navbar ul li {
+            display: flex;
+
+        }
+        .navbar ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            
+        }
+
+        .navbar ul li a:hover {
+            background: grey;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#" onclick="openFeedback()">Feedback</a></li>
+                <li><a href="#">Sign Out</a></li>
+            </ul>
+        </nav>        
+        <div class="categories">
+            <div class="sports-car category">
+                <h2>SPORTS CAR</h2>
+                <p>Fast, sleek, and designed for thrill-seekers.</p>
+
+                <a href="sportscar/sportscar.html">
+                <button>Browse Sports Cars</button>
+            </a>
+            </div>
+
+            <div class="casual-car category">
+                <h2>CASUAL CAR</h2>
+                <p>Comfort and style for everyday driving.</p>
+                <a href="casualcar/casual-car.html">
+                <button>Browse Casual Cars</button>
+            </a>
+            </div>
+
+            <div class="family-car category">
+                <h2>FAMILY CAR</h2>
+                <p>Perfect for long trips and family comfort.</p>
+                <a href="familycar/family-car.html">
+                <button>Browse Family Cars</button>
+            </a>
+            </div>
+        </div>
+        <div id="feedbackModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+            <div style="background:white; padding:30px; border-radius:15px; width:90%; max-width:400px; position:relative;">
+              <span onclick="closeFeedback()" style="position:absolute; top:10px; right:15px; font-size:20px; cursor:pointer;">&times;</span>
+             <strong><h2 style="text-align:center;">Feedback</h2></strong>
+            <p style="text-align:center; margin-bottom:15px; color:#ff0a0a;">
+                Feedback
+                </p>
+              <form id="feedbackForm">
+                <input type="text" name="fullname" placeholder="Full Name" required style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;" />
+                <input type="email" name="email" placeholder="Email@gmail.com" required style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;" />
+                <textarea name="message" rows="4" placeholder="Enter ur Feedback." required style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;"></textarea>
+                <button type="submit" style="padding:10px 20px; border-radius:8px; background-color:#f00; color:white; font-weight:bold; border:none; cursor:pointer;">Submit</button>
+              </form>
+              <p id="feedbackMessage" style="text-align:center; color:green; font-weight:bold; margin-top:10px;"></p>
+            </div>
+          </div>
+          <script>
+            function openFeedback() {
+              document.getElementById("feedbackModal").style.display = "flex";
+            }
+          
+            function closeFeedback() {
+              document.getElementById("feedbackModal").style.display = "none";
+              document.getElementById("feedbackMessage").innerText = "";
+              document.getElementById("feedbackForm").reset();
+            }
+          
+            document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+              e.preventDefault();
+              document.getElementById("feedbackMessage").innerText = "Thank you for your feedback!";
+              setTimeout(closeFeedback, 2000);
+            });
+          </script>
+</body>
+</html>

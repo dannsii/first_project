@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Feedback Trigger Button -->
+<button onclick="openFeedback()" style="margin-top: 40px; padding: 12px 20px; font-weight: bold; border-radius: 10px; background-color: #f00; color: white;">
+    Give Feedback
+  </button>
+  
+  <!-- Feedback Popup Modal -->
+  <div id="feedbackModal" style="display: none; position: fixed; top: 0; left: 0; 
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); 
+    z-index: 9999; justify-content: center; align-items: center;">
+  
+    <div style="background: white; padding: 30px; border-radius: 15px; 
+      width: 90%; max-width: 400px; position: relative;">
+      
+      <!-- Close Button -->
+      <span onclick="closeFeedback()" style="position: absolute; top: 10px; right: 15px; 
+        cursor: pointer; font-size: 20px;">&times;</span>
+      
+      <h2 style="text-align: center;">Feedback</h2>
+      
+      <form id="feedbackForm">
+        <input type="text" name="fullname" placeholder="Full Name" required 
+          style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;" />
+          
+        <input type="email" name="email" placeholder="Email" required 
+          style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;" />
+          
+        <textarea name="feedback" rows="4" placeholder="Your feedback..." required 
+          style="width: 100%; padding: 10px; border-radius: 8px;"></textarea><br><br>
+          
+        <button type="submit" 
+          style="padding: 10px 20px; border-radius: 8px; background-color: #f00; color: white; font-weight: bold;">
+          Submit
+        </button>
+      </form>
+      
+      <p id="feedbackMessage" style="margin-top: 10px; color: green; font-weight: bold; text-align: center;"></p>
+    </div>
+  </div>
+
+  <script>
+    function openFeedback() {
+      document.getElementById('feedbackModal').style.display = 'flex';
+    }
+  
+    function closeFeedback() {
+      document.getElementById('feedbackModal').style.display = 'none';
+      document.getElementById('feedbackMessage').innerText = "";
+      document.getElementById('feedbackForm').reset();
+    }
+  
+    document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('feedbackMessage').innerText = "Thank you for your feedback!";
+      setTimeout(() => {
+        closeFeedback();
+      }, 2000); // Auto close after 2 seconds
+    });
+  </script>
+  </body>
+</html>
